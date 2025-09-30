@@ -1,0 +1,40 @@
+{
+  "mode": "query",
+  "table": "Orders",
+  "index": "StatusDateIndex",
+  "key": {
+    "partition": {
+      "name": "Status",
+      "op": "=",
+      "value": "OPEN"
+    },
+    "sort": {
+      "name": "OrderDate",
+      "op": "between",
+      "from": "2025-01-01",
+      "to": "2025-12-31"
+    }
+  },
+  "filter": [
+    {
+      "path": "CustomerId",
+      "op": "=",
+      "value": "123"
+    },
+    {
+      "path": "Amount",
+      "op": ">",
+      "value": 100
+    }
+  ],
+  "projection": [
+    "OrderId",
+    "Amount",
+    "Status",
+    "OrderDate"
+  ],
+  "limit": 100,
+  "scanIndexForward": false,
+  "consistentRead": false,
+  "pageToken": null
+}
